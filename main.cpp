@@ -305,21 +305,41 @@ void PerformanceScalingMenu() {
 
 	QuickValueEditor("Override AI Drive Speed", bSetDriveSpeed);
 	QuickValueEditor("Override AI Performance", bOverrideAIPerformance);
+
+	static float f = 0.0;
+	float tmp = f;
+	QuickValueEditor("All Stats", f);
+	if (f != tmp) {
+		bOverrideAIPerformance = true;
+		fOverrideAITopSpeed = f;
+		fOverrideAIAcceleration = f;
+		fOverrideAIHandling = f;
+	}
 	QuickValueEditor("Top Speed", fOverrideAITopSpeed);
 	QuickValueEditor("Acceleration", fOverrideAIAcceleration);
 	QuickValueEditor("Handling", fOverrideAIHandling);
 
 	QuickValueEditor("Override AI Car Choice Performance", bOverrideAICarSelectPerformance);
+
+	static float f2 = 0.0;
+	tmp = f2;
+	QuickValueEditor("All Stats", f2);
+	if (f2 != tmp) {
+		bOverrideAICarSelectPerformance = true;
+		fOverrideAICarSelectTopSpeed = f2;
+		fOverrideAICarSelectAcceleration = f2;
+		fOverrideAICarSelectHandling = f2;
+	}
 	QuickValueEditor("Top Speed", fOverrideAICarSelectTopSpeed);
 	QuickValueEditor("Acceleration", fOverrideAICarSelectAcceleration);
 	QuickValueEditor("Handling", fOverrideAICarSelectHandling);
 
-	QuickValueEditor("Player Bounty", FEDatabase->mUserProfile->PlayersCarStable.SoldHistoryBounty);
-	QuickValueEditor("Player Cash", FEDatabase->mUserProfile->TheCareerSettings.CurrentCash);
-	int bin = FEDatabase->mUserProfile->TheCareerSettings.CurrentBin;
-	QuickValueEditor("CurrentBin", bin);
-	FEDatabase->mUserProfile->TheCareerSettings.CurrentBin = bin;
-	QuickValueEditor("UnlockAllThings", UnlockAllThings);
+	//QuickValueEditor("Player Bounty", FEDatabase->mUserProfile->PlayersCarStable.SoldHistoryBounty);
+	//QuickValueEditor("Player Cash", FEDatabase->mUserProfile->TheCareerSettings.CurrentCash);
+	//int bin = FEDatabase->mUserProfile->TheCareerSettings.CurrentBin;
+	//QuickValueEditor("CurrentBin", bin);
+	//FEDatabase->mUserProfile->TheCareerSettings.CurrentBin = bin;
+	//QuickValueEditor("UnlockAllThings", UnlockAllThings);
 
 	auto status = GRaceStatus::fObj;
 	if (status && status->mRaceParms) {
